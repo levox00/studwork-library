@@ -7,6 +7,10 @@
       "args": [
         "${PLUGIN_ROOT}/server.mjs"
       ]
+    },
+    "studwork-account": {
+      "type": "streamable-http",
+      "url": "https://studwork-harness.vercel.app/api/mcp"
     }
   }
 }

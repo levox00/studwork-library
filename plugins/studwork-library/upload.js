@@ -1,7 +1,7 @@
 'use strict'
 const $=q=>document.querySelector(q)
 const t=(en,de,es)=>({de,es})[navigator.language.slice(0,2)]||en
-const button=$('button'),consent=$('#consent'),out=$('output')
+const button=$('button'),out=$('output')
 async function imageBody(file,format){
   if(!['image/png','image/jpeg','image/webp','image/avif'].includes(file.type)||file.size>15000000)throw Error()
   const bitmap=await createImageBitmap(file)
@@ -31,36 +31,21 @@ async function start(){
   $('#dir').style.display=vault?'none':'inline-block'
   $('#files').multiple=!vault
   $('#help').textContent=(vault?'ZIP / 7z / RAR':({skill:'SKILL.md',role:'ROLE.md',asset:'Assets'})[meta.kind])+' · '+meta.max/1048576+' MiB'
-  $('#confirm').textContent=t('I can share these files publicly. They contain no credentials or private content.','Ich darf diese Dateien öffentlich teilen. Sie enthalten keine Zugangsdaten oder privaten Inhalte.','Puedo compartir estos archivos públicamente. No contienen credenciales ni datos privados.')
   button.textContent=t('Publish','Veröffentlichen','Publicar')
   let entries=[],valid=false
-  const update=()=>button.disabled=!valid||!consent.checked
-  consent.onchange=update
+  const update=()=>button.disabled=!valid
   let labBody
-  if(meta.link || meta.kind==='thumbnail'){
+  if(meta.kind==='thumbnail'){
     $('#dir').hidden=true
     $('#dir').style.display='none'
-    $('#confirm').textContent=t('I have permission to publish this entry in the public Lab.','Ich darf diesen Beitrag im öffentlichen Lab veröffentlichen.','Tengo permiso para publicar en el laboratorio público.')
-    if(meta.link){
-      $('#files').parentElement.style.display='none'
-      $('#help').textContent=meta.link
-      const img=document.createElement('img')
-      img.alt=meta.title
-      img.src=meta.preview
-      img.style.maxWidth='100%'
-      img.referrerPolicy='no-referrer'
-      $('ul').replaceWith(img)
-      labBody=new Blob(['confirm'],{type:'application/octet-stream'})
-      valid=true
-    }else{
+    {
       const files=$('#files')
       files.multiple=false
       files.accept='image/png,image/jpeg,image/webp,image/avif'
       $('#help').textContent='PNG · JPEG · WebP · AVIF · 15 MB · '+(meta.format==='wide'?'1920 × 1080':'512 × 512')
       const prepare=async file=>{
         valid=false
-        files.disabled=consent.disabled=true
-        consent.checked=false
+        files.disabled=true
         update()
         $('canvas').hidden=true
         try{
@@ -69,10 +54,9 @@ async function start(){
           out.textContent=t('Review the crop before publishing.','Bitte den Bildausschnitt prüfen.','Comprueba el recorte.')
           valid=true
         }catch{out.textContent=t('Choose a valid image.','Bitte ein gültiges Bild wählen.','Elige una imagen válida.')}
-        finally{files.disabled=consent.disabled=false}
+        finally{files.disabled=false}
       }
       files.onchange=()=>prepare(files.files[0])
-      if(meta.local)await prepare(await (await fetch(location.pathname+'/image')).blob())
     }
   }else for(const picker of [$('#files'),$('#tree')])picker.onchange=()=>{
     entries=Array.from(picker.files)
@@ -85,11 +69,10 @@ async function start(){
       $('ul').append(li)
     }
     out.textContent=valid?'':t('Check file count and size.','Anzahl und Größe prüfen.','Comprueba el tamaño y la cantidad.')
-    consent.checked=false
     update()
   }
   button.onclick=async()=>{
-    if(!valid||!consent.checked)return
+    if(!valid)return
     for(const node of document.querySelectorAll('button,input'))node.disabled=true
     out.textContent='…'
     const files=entries.map(f=>({path:f.webkitRelativePath?.split('/').slice(1).join('/')||f.name,size:f.size}))

@@ -41,10 +41,10 @@ Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign
 
 ## Thumbnail Lab and Playtest Lab
 
-With **1.1.0**, ask your agent to connect Studwork again and approve the additional Lab permissions. Existing library-only grants cannot publish to the Labs or access reports.
+Version **1.3.0** uses [account terms](https://studwork-harness.vercel.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing.
 
-- [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1 and check the crop before publishing. The browser converts local images to WebP.
-- [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game. Uploads require confirmation in the browser.
+- [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1. The plugin center-crops selected files automatically (up to 24 megapixels).
+- [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game.
 - Ask for **your own** individual results, a selection of IDs or all entries. The plugin returns structured data for a comparison table and a short summary. Combined CTR uses total clicks divided by total impressions. Lab starts and returns measure the test timer, not verified Roblox playtime. Historical scores still count toward the average even when a distribution is unavailable.
 
 ## Try it in chat
@@ -63,7 +63,7 @@ With **1.1.0**, ask your agent to connect Studwork again and approve the additio
 
 Downloads go into a new folder under `~/Downloads/Studwork`. Review the contents before installing or running anything. The plugin never executes downloaded packages.
 
-**Uploads are public.** Your agent prepares a title, description and category. You select the files and confirm publication in a local browser window. Each upload creates a new entry. Existing account limits apply.
+**Uploads are public.** Your agent prepares a title, description and category. An explicit upload request publishes the selected files directly. If a file is missing, use the local picker. Never include private data or credentials. Each upload creates a new entry. Existing account limits apply.
 
 | Category | What to select |
 | --- | --- |
@@ -81,16 +81,16 @@ The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol
 | `library_login`, `library_status`, `library_logout` | Connect, check or revoke the shared session |
 | `library_search` | Search by phrase, category, item ID or ownership |
 | `library_download` | Save a confirmed version and return its path and SHA-256 digest |
-| `library_thumbnail_upload` | Preview a local image or Roblox artwork and submit it to Thumbnail Lab |
-| `library_playtest_upload` | Prepare a public game listing for Playtest Lab |
+| `library_thumbnail_upload` | Publish a local image or Roblox artwork and submit it to Thumbnail Lab |
+| `library_playtest_upload` | Publish a public game listing for Playtest Lab |
 | `library_analytics` | Return weighted totals and per-entry metrics for one or more of your uploads |
-| `library_upload`, `library_upload_status` | Prepare a public upload and get its final link |
+| `library_upload`, `library_upload_status` | Publish selected files and get its final link |
 
 ### Privacy and troubleshooting
 
 - OAuth uses PKCE and a loopback callback. Access covers the library, new Lab posts and your own Lab metrics. The plugin cannot vote, rate, replace or delete Lab entries. Your private Studwork chats, teams and projects are outside the plugin's scope.
 - Tokens are stored in plaintext in `~/.studwork-library/session.json` in your user profile. Keep this file private. Never share it in chat, logs or a repository.
-- Sign-in and upload links expire after five minutes. Keep the chat running and open the link on the same machine as the plugin. Request a new link if needed.
+- Sign-in and file picker links expire after five minutes. Keep the chat running and open the link on the same machine as the plugin. Request a new link if needed.
 - Ask the agent to sign out of Studwork to disconnect both clients. You can also revoke access in Studwork's device settings.
 - If tools are missing, check that Node.js is on your PATH, then start a new chat. See the [Codex plugin guide](https://developers.openai.com/plugins/build/plugins) and [Claude Code plugin guide](https://code.claude.com/docs/en/discover-plugins).
 

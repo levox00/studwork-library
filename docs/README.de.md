@@ -26,14 +26,14 @@ Alternativ kannst du [das ZIP herunterladen](https://studwork-harness.vercel.app
 
 ## Thumbnail Lab und Playtest Lab
 
-Ab Version 1.1 einmal neu über OAuth anmelden und die zusätzlichen Lab-Rechte bestätigen. Eine bisherige Bibliotheksfreigabe gilt weiterhin nur für die Bibliothek.
+In Version 1.3.0 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studwork-harness.vercel.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
 
-- „Lade dieses Bild im [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) als 16:9 hoch.“ Für lokale Bilder bis 15 MB den Bildausschnitt im Browser prüfen. Alternativ ein Bild per öffentlichem Roblox-Link auswählen.
+- „Lade dieses Bild im [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) als 16:9 hoch.“ Das Plugin schneidet lokale Bilder bis 15 MB und 24 Megapixel mittig zu. Alternativ ein Bild per öffentlichem Roblox-Link auswählen.
 - „Trage dieses Spiel im [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) ein.“ Ein öffentlicher Roblox-Link reicht. Die Place-Datei bleibt unverändert.
 - „Vergleiche meine Thumbnails und zeig mir die Klickrate und die Anzahl der Einblendungen als Tabelle.“ Die Gesamtquote zählt alle Klicks und Einblendungen zusammen.
 - „Fasse die Ergebnisse meiner Playtests zusammen.“ Der Lab-Timer erfasst Starts, Rückkehr nach mindestens fünf Minuten und Abbrüche. Er misst keine tatsächliche Spielzeit in Roblox. Alte Bewertungen zählen zum Durchschnitt, auch wenn ihre Verteilung unbekannt ist.
 
-Der Agent darf neue Einträge vorbereiten. Du bestätigst die Veröffentlichung im Browser. Das Plugin darf eigene Statistiken lesen und keine Lab-Einträge bewerten, ersetzen oder löschen.
+Auf deinen Auftrag veröffentlicht der Agent neue Einträge direkt. Das Plugin darf eigene Statistiken lesen und keine Lab-Einträge bewerten, ersetzen oder löschen.
 
 ## Erster Chat
 
@@ -43,6 +43,6 @@ Der Agent darf neue Einträge vorbereiten. Du bestätigst die Veröffentlichung 
 
 Downloads landen als ZIP in jeweils einem neuen Ordner unter `~/Downloads/Studwork`. Prüfe den Inhalt vor der Verwendung.
 
-**Beiträge sind öffentlich.** Du wählst die Dateien selbst im Browser aus und bestätigst die Veröffentlichung. Skills brauchen eine `SKILL.md`, Rollen eine `ROLE.md`. Für Vaults wählst du ein ZIP-, RAR- oder 7z-Archiv mit Markdown. Assets können beispielsweise PNG-, GLB- oder RBXM-Dateien sein.
+**Beiträge sind öffentlich.** Das Plugin veröffentlicht ausdrücklich ausgewählte Dateien direkt. Fehlt der Dateipfad, kannst du die Datei im Browser wählen. Lade keine privaten Daten oder Zugangsdaten hoch. Skills brauchen eine `SKILL.md`, Rollen eine `ROLE.md`. Für Vaults wählst du ein ZIP-, RAR- oder 7z-Archiv mit Markdown. Assets können beispielsweise PNG-, GLB- oder RBXM-Dateien sein.
 
-Anmelde- und Upload-Links gelten fünf Minuten. Halte den Chat währenddessen offen. Die OAuth-Tokens liegen im Benutzerprofil im Klartext unter `~/.studwork-library/session.json`. Teile diese Datei niemals. Mit `library_logout` meldest du beide Clients ab. Der Zugriff lässt sich auch in der Geräteverwaltung von Studwork widerrufen.
+Links zur Anmeldung und Dateiauswahl gelten fünf Minuten. Halte den Chat währenddessen offen. Die OAuth-Tokens liegen im Benutzerprofil im Klartext unter `~/.studwork-library/session.json`. Teile diese Datei niemals. Mit `library_logout` meldest du beide Clients ab. Der Zugriff lässt sich auch in der Geräteverwaltung von Studwork widerrufen.

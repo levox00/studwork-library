@@ -1,6 +1,48 @@
+import {createHash} from 'node:crypto'
 import {localPage,random,requireThat,api,site,current} from './session.mjs'
-import {readFile,lstat,open} from 'node:fs/promises'
-import {isAbsolute,extname} from 'node:path'
+import {readFile,lstat,open,realpath} from 'node:fs/promises'
+import {isAbsolute,extname,basename,dirname,relative,sep,resolve} from 'node:path'
+
+// Read only explicitly selected regular files. Never enumerate a directory.
+async function selectedFile(path,max){
+  const invalid='Select a local file within the upload limit, without links or private data.'
+  requireThat(typeof path==='string' && isAbsolute(path) && !/^[\\/]{2}|[\x00-\x1f]/.test(path) &&
+    !path.replace(/^[a-z]:/i,'').includes(':') && !path.split(/[\\/]/).includes('..'),invalid)
+  requireThat(!basename(path).startsWith('.') && !/(?:^|[\\/])(?:\.git|\.ssh|\.aws|node_modules|credentials|secrets?|session|auth|tokens?)(?:[.\\/]|$)/i.test(path),invalid)
+  requireThat(relative(resolve(path),await realpath(path))==='',invalid)
+  const stat=await lstat(path)
+  requireThat(stat.isFile() && stat.nlink===1 && stat.size>0 && stat.size<=max,invalid)
+  const handle=await open(path,'r')
+  try{
+    const info=await handle.stat()
+    requireThat(info.isFile() && stat.dev===info.dev && stat.ino===info.ino && stat.size===info.size,invalid)
+    const bytes=Buffer.alloc(stat.size)
+    const {bytesRead}=await handle.read(bytes,0,bytes.length,0)
+    requireThat(bytesRead===stat.size,invalid)
+    return bytes
+  }finally{await handle.close()}
+}
+
+export async function selectedPackage(kind,paths,max){
+  requireThat(Array.isArray(paths) && paths.length>0 && paths.length<=128 && paths.every(p=>typeof p==='string' && isAbsolute(p)))
+  const main=kind==='skill'?'skill.md':kind==='role'?'role.md':null
+  const entry=main?paths.find(p=>basename(p).toLowerCase()===main):paths[0]
+  requireThat(entry,'Missing SKILL.md or ROLE.md.')
+  const files=[],parts=[]
+  for(const path of paths){
+    const name=relative(dirname(entry),path).split(sep).join('/')
+    requireThat(name && !isAbsolute(name) && !name.split('/').some(s=>s.startsWith('.')) &&
+      !files.some(f=>f.path.toLowerCase()===name.toLowerCase()),'Select distinct package files under the entry folder.')
+    requireThat(kind==='vault'?paths.length===1 && /\.(zip|rar|7z)$/i.test(name):
+      /\.(md|txt|json|toml|yaml|yml|csv|lua|luau|js|ts|py|rbxmx|rbxlx|obj|mtl|png|jpe?g|webp|glb|rbxm|rbxl|wav|mp3)$/i.test(name))
+    const bytes=await selectedFile(path,max)
+    requireThat(!/-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:api[_-]?key|password|access_token)\s*["']?\s*[:=]\s*["']?[\w-]{12,}/i.test(bytes.toString('latin1')),'Remove private credentials before publishing.')
+    max-=bytes.length
+    files.push({path:name,size:bytes.length})
+    parts.push(bytes)
+  }
+  return {files,bytes:Buffer.concat(parts)}
+}
 
 // An explicit image only. No directories, network shares, symlinks or arbitrary MIME types.
 async function localImage(path){
@@ -9,21 +51,25 @@ async function localImage(path){
     !path.replace(/^[a-z]:/i,'').includes(':') && !path.split(/[\\/]/).some(s=>s.startsWith('.')),invalid)
   const ext=extname(path).toLowerCase()
   requireThat(['.png','.jpg','.jpeg','.avif','.webp'].includes(ext),invalid)
-  const stat=await lstat(path)
-  requireThat(stat.isFile() && stat.size<=15000000 && stat.size>=12,invalid)
-  const handle=await open(path,'r')
-  try{
-    const info=await handle.stat()
-    requireThat(info.isFile() && stat.dev===info.dev && stat.ino===info.ino && stat.size===info.size,invalid)
-    const bytes=Buffer.alloc(stat.size)
-    const {bytesRead}=await handle.read(bytes,0,bytes.length,0)
-    const type=ext==='.png' && bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a'?'image/png':
+  const bytes=await selectedFile(path,15000000)
+  const type=ext==='.png' && bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a'?'image/png':
       ['.jpg','.jpeg'].includes(ext) && bytes.subarray(0,3).toString('hex')==='ffd8ff'?'image/jpeg':
       ext==='.webp' && bytes.toString('latin1',0,4)==='RIFF' && bytes.toString('latin1',8,12)==='WEBP'?'image/webp':
       ext==='.avif' && bytes.toString('latin1',4,12)==='ftypavif'?'image/avif':null
-    requireThat(type && bytesRead===stat.size,invalid)
-    return {bytes,type}
-  }finally{await handle.close()}
+  requireThat(type,invalid)
+  return bytes
+}
+
+async function imagePayload(session,bytes){
+  const step=2500000
+  if(bytes.length<=step)return {data:bytes.toString('base64')}
+  const digest=createHash('sha256').update(bytes).digest('hex')
+  const parts=Math.ceil(bytes.length/step)
+  for(let index=0;index<parts;index++){
+    const data=bytes.subarray(index*step,(index+1)*step).toString('base64')
+    await api(session,'lab-edit',{op:'image-part',digest,index,data})
+  }
+  return {digest,parts}
 }
 export const kinds=['skill','role','vault','asset']
 export async function publish(session,metadata,bytes){
@@ -34,18 +80,32 @@ export async function publish(session,metadata,bytes){
     await api(session,'chunk',{uploadId,index,data})
   }
   const item=await api(session,'publish',{uploadId})
+  requireThat(item.id)
   return {id:item.id,url:site+'/library/?id='+encodeURIComponent(item.id)}
 }
 let last,windowRef
 export function cancelUpload(){windowRef?.stop();if(last?.state==='waiting')last.state='cancelled'}
 export function progress(){return last?.state==='waiting' && last.expires<=Date.now()?{state:'expired'}:last||{state:'idle'}}
-export async function upload({kind,title,description,format,gameUrl,imagePath}){
+export async function upload(args){
+  requireThat(last?.state!=='uploading','Upload in progress.')
+  try{return await prepare(args)}
+  catch(error){
+    last={state:'failed',error:error.message}
+    throw error
+  }
+}
+async function prepare({kind,title,description,format,gameUrl,imagePath,filePaths}){
   const lab=kind==='thumbnail'||kind==='playtest'
   if(!lab)requireThat(kinds.includes(kind) && typeof title==='string' && title.trim() && title.length<=80 &&
     typeof description==='string' && description.trim() && description.length<=360)
-  requireThat(last?.state!=='uploading','Upload in progress.')
+  cancelUpload()
+  last={state:'preparing',kind}
   const session=await current()
-  let link,preview,local
+  const account=await api(session,'feed',null,{terms:'1'})
+  requireThat(account.accepted===true,'Accept the account terms once at '+site+'/terms/ and retry.')
+  requireThat(account.user.id===session.user.id,'Account changed.')
+  requireThat(!lab || filePaths===undefined)
+  let link,local
   if(imagePath!==undefined){
     requireThat(kind==='thumbnail' && !gameUrl)
     local=await localImage(imagePath)
@@ -56,13 +116,24 @@ export async function upload({kind,title,description,format,gameUrl,imagePath}){
       const match=typeof gameUrl==='string' && gameUrl.trim().match(/^https:\/\/(?:www\.)?roblox\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/([1-9]\d{0,15})(?:\/[^?#\s]*)?(?:[?#]\S*)?$/i)
       requireThat(match && Number.isSafeInteger(+match[1]),'Provide the public Roblox game URL.')
       link='https://www.roblox.com/games/'+match[1]
-      const game=await api(session,'lab-edit',{op:'lookup',link,kind:format})
-      title=game.name
-      preview=game.src
     }else requireThat(typeof title==='string' && title.trim() && title.length<=60,'Supply a thumbnail title.')
     description=kind==='playtest'?'Playtest Lab':'Thumbnail Lab · '+(format==='wide'?'16:9':'1:1')
   }
-  windowRef?.stop()
+  if(filePaths!==undefined || link || local){
+    last={state:'uploading',kind}
+    const data=lab?null:await selectedPackage(kind,filePaths,account.limits.upload)
+    const active=await current()
+    requireThat(active.user.id===session.user.id,'Account changed.')
+    if(data){
+      const result=await publish(active,{kind,title,description,files:data.files},data.bytes)
+      return last={state:'published',...result}
+    }
+    const payload=kind==='playtest'?{op:'play-publish',link}:
+      {op:'upload',kind:format,...(link?{link}:{name:title,autoCrop:true,...await imagePayload(active,local)})}
+    const item=await api(active,'lab-edit',payload)
+    requireThat(item.id)
+    return last={state:'published',lab:kind,id:item.id,name:item.name,url:site+'/lab/'+(kind==='playtest'?'?mode=playtest':'')}
+  }
   const path='/'+random()
   last={state:'waiting',title,kind,expires:Date.now()+300000}
   const page=await localPage(async(req,res,url,stop)=>{
@@ -74,13 +145,9 @@ export async function upload({kind,title,description,format,gameUrl,imagePath}){
       }
       if(url.pathname===path)return send('upload.html','text/html')
       if(url.pathname==='/upload.js')return send('upload.js','text/javascript')
-      if(local && url.pathname===path+'/image'){
-        res.setHeader('Content-Type',local.type)
-        return res.end(local.bytes)
-      }
       requireThat(url.pathname===path+'/meta')
       res.setHeader('Content-Type','application/json')
-      return res.end(JSON.stringify({kind,title,description,format,link,preview,local:!!local,account:session.user.name,max:session.limits?.upload || (session.user.plan==='premium'?25165824:2097152)}))
+      return res.end(JSON.stringify({kind,title,description,format,account:session.user.name,max:session.limits?.upload || (session.user.plan==='premium'?25165824:2097152)}))
     }
     requireThat(req.method==='POST' && url.pathname===path && req.headers.origin===page.base &&
       req.headers['x-studwork-confirm']==='public' && last.state==='waiting' && windowRef===page)
@@ -96,10 +163,8 @@ export async function upload({kind,title,description,format,gameUrl,imagePath}){
       const active=await current()
       requireThat(active.user.id===session.user.id,'Account changed.')
       if(lab){
-        requireThat(link?packet.toString()==='confirm':packet.length>0)
-        const payload=kind==='playtest'?{op:'play-publish',link}:
-          {op:'upload',kind:format,...(link?{link}:{name:title,data:packet.toString('base64')})}
-        const item=await api(active,'lab-edit',{...payload,consent:true})
+        requireThat(packet.length>0)
+        const item=await api(active,'lab-edit',{op:'upload',kind:format,name:title,data:packet.toString('base64')})
         last={state:'published',lab:kind,id:item.id,name:item.name,url:site+'/lab/'+(kind==='playtest'?'?mode=playtest':'')}
         res.end(JSON.stringify(last))
         stop()
@@ -122,5 +187,5 @@ export async function upload({kind,title,description,format,gameUrl,imagePath}){
     }
   })
   windowRef=page
-  return {openInBrowser:page.base+path,expiresInSeconds:300,notice:'Review the entry and confirm public sharing. Check library_upload_status afterwards.'}
+  return {openInBrowser:page.base+path,expiresInSeconds:300,notice:'Select the files to publish. Check library_upload_status afterwards.'}
 }
