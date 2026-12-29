@@ -5,7 +5,8 @@ import { randomBytes,createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 
 export const site='https://studwork-harness.vercel.app'
-const client_id='studwork-library'
+const client_id='studwork-library-labs'
+const scope='library lab:publish lab:analytics'
 export const random=()=>randomBytes(32).toString('base64url')
 const missing='Connect with library_login first.'
 const dir=join(homedir(),'.studwork-library')
@@ -35,7 +36,7 @@ async function grant(input){
   })
   requireThat(res.ok,'Authorization expired. Use library_login.')
   const session=await res.json()
-  requireThat(session.scope==='library' && session.access_token && session.refresh_token,'Invalid permission.')
+  requireThat(session.scope===scope && session.access_token && session.refresh_token,'Invalid permission.')
   session.until=Date.now()+session.expires_in*1000-90000
   const tmp=file+'.'+random()
   await fs.writeFile(tmp,JSON.stringify(session),{flag:'wx',mode:0o600})
@@ -46,7 +47,7 @@ async function load(){return JSON.parse(await fs.readFile(file,'utf8').catch(()=
 export function current(){
   return locked(async()=>{
     const s=await load()
-    requireThat(s?.refresh_token,missing)
+    requireThat(s?.refresh_token && s.scope===scope,'Use library_login once to allow Lab publishing and analytics.')
     return s.until>Date.now()?s:grant({grant_type:'refresh_token',refresh_token:s.refresh_token})
   })
 }
@@ -87,7 +88,7 @@ export async function localPage(handler){
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Referrer-Policy','no-referrer')
     res.setHeader('X-Content-Type-Options','nosniff')
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src https://tr.rbxcdn.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
     res.setHeader('Content-Type','text/plain; charset=utf-8')
     try{
       requireThat('http://'+req.headers.host===base && req.url.startsWith('/') && !req.url.startsWith('//'))
@@ -119,6 +120,6 @@ export async function login(){
     res.end('Studwork Library connected. Return to Codex or Claude Code.')
   })
   const redirect_uri=pending.base+'/callback'
-  const params=new URLSearchParams({client_id,redirect_uri,response_type:'code',scope:'library',state,code_challenge,code_challenge_method:'S256'})
+  const params=new URLSearchParams({client_id,redirect_uri,response_type:'code',scope,state,code_challenge,code_challenge_method:'S256'})
   return {openInBrowser:site+'/desktop/#'+params,expiresInSeconds:300}
 }

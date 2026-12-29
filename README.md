@@ -39,10 +39,22 @@ Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign
 
 </details>
 
+## Thumbnail Lab and Playtest Lab
+
+With **1.1.0**, ask your agent to connect Studwork again and approve the additional Lab permissions. Existing library-only grants cannot publish to the Labs or access reports.
+
+- [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1 and check the crop before publishing. The browser converts local images to WebP.
+- [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game. Uploads require confirmation in the browser.
+- Ask for **your own** individual results, a selection of IDs or all entries. The plugin returns structured data for a comparison table and a short summary. Combined CTR uses total clicks divided by total impressions. Lab starts and returns measure the test timer, not verified Roblox playtime. Historical scores still count toward the average even when a distribution is unavailable.
+
 ## Try it in chat
 
 | Goal | Example prompt |
 | --- | --- |
+| Thumbnail | “Add this image to Thumbnail Lab as a 16:9 thumbnail.” |
+| Playtest | “List this public Roblox game in Playtest Lab.” |
+| Compare thumbnails | “Compare my three latest thumbnails by CTR, sample size and recent performance.” |
+| Review tests | “Summarize my playtest starts, five-minute returns, completion and ratings.” |
 | Discover | “Search Studwork for skills that help me plan a Roblox game update.” |
 | Compare | “Show me the authors, versions and warnings for those results.” |
 | Download | “Download that version as a ZIP and tell me where you saved it.” |
@@ -69,11 +81,14 @@ The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol
 | `library_login`, `library_status`, `library_logout` | Connect, check or revoke the shared session |
 | `library_search` | Search by phrase, category, item ID or ownership |
 | `library_download` | Save a confirmed version and return its path and SHA-256 digest |
+| `library_thumbnail_upload` | Preview a local image or Roblox artwork and submit it to Thumbnail Lab |
+| `library_playtest_upload` | Prepare a public game listing for Playtest Lab |
+| `library_analytics` | Return weighted totals and per-entry metrics for one or more of your uploads |
 | `library_upload`, `library_upload_status` | Prepare a public upload and get its final link |
 
 ### Privacy and troubleshooting
 
-- OAuth uses PKCE and a loopback callback. Access is limited to the library. Your private Studwork chats, teams and projects are outside the plugin's scope.
+- OAuth uses PKCE and a loopback callback. Access covers the library, new Lab posts and your own Lab metrics. The plugin cannot vote, rate, replace or delete Lab entries. Your private Studwork chats, teams and projects are outside the plugin's scope.
 - Tokens are stored in plaintext in `~/.studwork-library/session.json` in your user profile. Keep this file private. Never share it in chat, logs or a repository.
 - Sign-in and upload links expire after five minutes. Keep the chat running and open the link on the same machine as the plugin. Request a new link if needed.
 - Ask the agent to sign out of Studwork to disconnect both clients. You can also revoke access in Studwork's device settings.

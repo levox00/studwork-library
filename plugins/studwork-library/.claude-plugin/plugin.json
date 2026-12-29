@@ -1,8 +1,8 @@
 {
   "name": "studwork-library",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Studwork"
   },
-  "description": "Search, download and publish skills, roles, vaults and assets in Studwork Library."
+  "description": "Share Studwork resources, publish thumbnails and playtests, and compare your Lab analytics."
 }

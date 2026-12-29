@@ -24,6 +24,17 @@ claude plugin install studwork-library@studwork
 
 Alternativ kannst du [das ZIP herunterladen](https://studwork-harness.vercel.app/api/library?action=plugin-zip). Entpacke auch die versteckten Ordner. Ersetze in der ersten Zeile den Repository-Namen durch `./` und führe beide Befehle im entpackten Ordner aus. Behalte den Ordner anschließend.
 
+## Thumbnail Lab und Playtest Lab
+
+Ab Version 1.1 einmal neu über OAuth anmelden und die zusätzlichen Lab-Rechte bestätigen. Eine bisherige Bibliotheksfreigabe gilt weiterhin nur für die Bibliothek.
+
+- „Lade dieses Bild im [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) als 16:9 hoch.“ Für lokale Bilder bis 15 MB den Bildausschnitt im Browser prüfen. Alternativ ein Bild per öffentlichem Roblox-Link auswählen.
+- „Trage dieses Spiel im [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) ein.“ Ein öffentlicher Roblox-Link reicht. Die Place-Datei bleibt unverändert.
+- „Vergleiche meine Thumbnails und zeig mir die Klickrate und die Anzahl der Einblendungen als Tabelle.“ Die Gesamtquote zählt alle Klicks und Einblendungen zusammen.
+- „Fasse die Ergebnisse meiner Playtests zusammen.“ Der Lab-Timer erfasst Starts, Rückkehr nach mindestens fünf Minuten und Abbrüche. Er misst keine tatsächliche Spielzeit in Roblox. Alte Bewertungen zählen zum Durchschnitt, auch wenn ihre Verteilung unbekannt ist.
+
+Der Agent darf neue Einträge vorbereiten. Du bestätigst die Veröffentlichung im Browser. Das Plugin darf eigene Statistiken lesen und keine Lab-Einträge bewerten, ersetzen oder löschen.
+
 ## Erster Chat
 
 1. Öffne einen neuen Chat. Schreibe „Verbinde mich mit Studwork“.

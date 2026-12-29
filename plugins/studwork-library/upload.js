@@ -2,6 +2,24 @@
 const $=q=>document.querySelector(q)
 const t=(en,de,es)=>({de,es})[navigator.language.slice(0,2)]||en
 const button=$('button'),consent=$('#consent'),out=$('output')
+async function imageBody(file,format){
+  if(!['image/png','image/jpeg','image/webp','image/avif'].includes(file.type)||file.size>15000000)throw Error()
+  const bitmap=await createImageBitmap(file)
+  try{
+    const canvas=$('canvas'),wide=format==='wide'
+    const w=canvas.width=wide?1920:512,h=canvas.height=wide?1080:512
+    const scale=Math.max(w/bitmap.width,h/bitmap.height)
+    const ctx=canvas.getContext('2d')
+    ctx.fillStyle='#161619'
+    ctx.fillRect(0,0,w,h)
+    ctx.drawImage(bitmap,(w-bitmap.width*scale)/2,(h-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale)
+    for(const quality of [.94,.84,.72]){
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',quality))
+      if(blob?.type==='image/webp'&&blob.size>0&&blob.size<=2700000)return new Blob([blob],{type:'application/octet-stream'})
+    }
+    throw Error()
+  } finally {bitmap.close()}
+}
 async function start(){
   const meta=await (await fetch(location.pathname+'/meta')).json()
   const vault=meta.kind==='vault'
@@ -18,7 +36,45 @@ async function start(){
   let entries=[],valid=false
   const update=()=>button.disabled=!valid||!consent.checked
   consent.onchange=update
-  for(const picker of [$('#files'),$('#tree')])picker.onchange=()=>{
+  let labBody
+  if(meta.link || meta.kind==='thumbnail'){
+    $('#dir').hidden=true
+    $('#dir').style.display='none'
+    $('#confirm').textContent=t('I have permission to publish this entry in the public Lab.','Ich darf diesen Beitrag im öffentlichen Lab veröffentlichen.','Tengo permiso para publicar en el laboratorio público.')
+    if(meta.link){
+      $('#files').parentElement.style.display='none'
+      $('#help').textContent=meta.link
+      const img=document.createElement('img')
+      img.alt=meta.title
+      img.src=meta.preview
+      img.style.maxWidth='100%'
+      img.referrerPolicy='no-referrer'
+      $('ul').replaceWith(img)
+      labBody=new Blob(['confirm'],{type:'application/octet-stream'})
+      valid=true
+    }else{
+      const files=$('#files')
+      files.multiple=false
+      files.accept='image/png,image/jpeg,image/webp,image/avif'
+      $('#help').textContent='PNG · JPEG · WebP · AVIF · 15 MB · '+(meta.format==='wide'?'1920 × 1080':'512 × 512')
+      const prepare=async file=>{
+        valid=false
+        files.disabled=consent.disabled=true
+        consent.checked=false
+        update()
+        $('canvas').hidden=true
+        try{
+          labBody=await imageBody(file,meta.format)
+          $('canvas').hidden=false
+          out.textContent=t('Review the crop before publishing.','Bitte den Bildausschnitt prüfen.','Comprueba el recorte.')
+          valid=true
+        }catch{out.textContent=t('Choose a valid image.','Bitte ein gültiges Bild wählen.','Elige una imagen válida.')}
+        finally{files.disabled=consent.disabled=false}
+      }
+      files.onchange=()=>prepare(files.files[0])
+      if(meta.local)await prepare(await (await fetch(location.pathname+'/image')).blob())
+    }
+  }else for(const picker of [$('#files'),$('#tree')])picker.onchange=()=>{
     entries=Array.from(picker.files)
     $('ul').replaceChildren()
     const bytes=entries.reduce((n,f)=>n+f.size,0)
@@ -40,14 +96,14 @@ async function start(){
     const header=new TextEncoder().encode(JSON.stringify(files))
     const len=new DataView(new ArrayBuffer(4))
     len.setUint32(0,header.length)
-    const body=new Blob([len,header,...entries],{type:'application/octet-stream'})
+    const body=labBody||new Blob([len,header,...entries],{type:'application/octet-stream'})
     try{
       const res=await fetch(location.pathname,{method:'POST',headers:{'X-Studwork-Confirm':'public'},body})
       const result=await res.json()
       if(!res.ok){out.textContent=result.error;return}
       const link=document.createElement('a')
       link.href=result.url
-      link.textContent=t('View publication','Beitrag ansehen','Ver publicación')
+      link.textContent=labBody?t('Open Lab','Lab öffnen','Abrir laboratorio'):t('View publication','Beitrag ansehen','Ver publicación')
       out.replaceChildren(link)
     }catch{out.textContent=t('Check upload status in chat.','Upload-Status im Chat prüfen.','Consulta el estado en el chat.')}
   }
