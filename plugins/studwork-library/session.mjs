@@ -5,8 +5,9 @@ import { randomBytes,createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 
 export const site='https://studwork-harness.vercel.app'
-const client_id='studwork-library-labs'
-const scope='library lab:publish lab:analytics'
+const client_id='studwork-library-manager'
+const legacyScope='library lab:publish lab:analytics'
+const scope=legacyScope+' library:manage'
 export const random=()=>randomBytes(32).toString('base64url')
 const missing='Connect with library_login first.'
 const dir=join(homedir(),'.studwork-library')
@@ -28,15 +29,15 @@ async function locked(fn){
   }
   try{return await fn()}finally{await fs.rmdir(lock)}
 }
-async function grant(input){
+async function grant(input,expected=scope){
   const res=await fetch(site+'/api/library?action=desktop-token',{
     redirect:'error',method:'POST',signal:AbortSignal.timeout(20000),
     headers:{'x-studwork-client':'desktop','content-type':'application/x-www-form-urlencoded'},
-    body:new URLSearchParams({client_id,...input})
+    body:new URLSearchParams({client_id:expected===legacyScope?'studwork-library-labs':client_id,...input})
   })
   requireThat(res.ok,'Authorization expired. Use library_login.')
   const session=await res.json()
-  requireThat(session.scope===scope && session.access_token && session.refresh_token,'Invalid permission.')
+  requireThat(session.scope===expected && session.access_token && session.refresh_token,'Invalid permission.')
   session.until=Date.now()+session.expires_in*1000-90000
   const tmp=file+'.'+random()
   await fs.writeFile(tmp,JSON.stringify(session),{flag:'wx',mode:0o600})
@@ -47,8 +48,8 @@ async function load(){return JSON.parse(await fs.readFile(file,'utf8').catch(()=
 export function current(){
   return locked(async()=>{
     const s=await load()
-    requireThat(s?.refresh_token && s.scope===scope,'Use library_login once to allow Lab publishing and analytics.')
-    return s.until>Date.now()?s:grant({grant_type:'refresh_token',refresh_token:s.refresh_token})
+    requireThat(s?.refresh_token && [legacyScope,scope].includes(s.scope),'Use library_login once to allow Lab publishing and analytics.')
+    return s.until>Date.now()?s:grant({grant_type:'refresh_token',refresh_token:s.refresh_token},s.scope)
   })
 }
 export async function api(session,action,body,params={}){
@@ -74,7 +75,7 @@ export async function logout(){
     const s=await load()
     let revoked=false
     if(s)try{
-      const active=s.until>Date.now()?s:await grant({grant_type:'refresh_token',refresh_token:s.refresh_token})
+      const active=s.until>Date.now()?s:await grant({grant_type:'refresh_token',refresh_token:s.refresh_token},s.scope)
       await api(active,'desktop-logout',{})
       revoked=true
     }catch{}

@@ -41,7 +41,7 @@ Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign
 
 ## Thumbnail Lab and Playtest Lab
 
-Version **1.3.0** uses [account terms](https://studwork-harness.vercel.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing.
+Version **1.4.0** uses [account terms](https://studwork-harness.vercel.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect once to allow managing your own posts. Changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
 
 - [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1. The plugin center-crops selected files automatically (up to 24 megapixels).
 - [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game.
@@ -63,7 +63,7 @@ Version **1.3.0** uses [account terms](https://studwork-harness.vercel.app/terms
 
 Downloads go into a new folder under `~/Downloads/Studwork`. Review the contents before installing or running anything. The plugin never executes downloaded packages.
 
-**Uploads are public.** Your agent prepares a title, description and category. An explicit upload request publishes the selected files directly. If a file is missing, use the local picker. Never include private data or credentials. Each upload creates a new entry. Existing account limits apply.
+**Uploads are public.** Your agent prepares a title, description and category. An explicit upload request publishes the selected files directly. If a file is missing, use the local picker. Never include private data or credentials. Use edit for updates to existing entries. Existing account limits apply.
 
 | Category | What to select |
 | --- | --- |
@@ -84,6 +84,8 @@ The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol
 | `library_thumbnail_upload` | Publish a local image or Roblox artwork and submit it to Thumbnail Lab |
 | `library_playtest_upload` | Publish a public game listing for Playtest Lab |
 | `library_analytics` | Return weighted totals and per-entry metrics for one or more of your uploads |
+| `library_edit` | Change the title, description, files or supported preview of your own library post. Omit files to keep them. A selection replaces the entire package. |
+| `library_delete` | Permanently delete a specific library post you own |
 | `library_upload`, `library_upload_status` | Publish selected files and get its final link |
 
 ### Privacy and troubleshooting

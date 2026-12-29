@@ -24,9 +24,15 @@ claude plugin install studwork-library@studwork
 
 Alternativ kannst du [das ZIP herunterladen](https://studwork-harness.vercel.app/api/library?action=plugin-zip). Entpacke auch die versteckten Ordner. Ersetze in der ersten Zeile den Repository-Namen durch `./` und führe beide Befehle im entpackten Ordner aus. Behalte den Ordner anschließend.
 
+## Eigene Beiträge verwalten
+
+Unter [Meine Beiträge](https://studwork-harness.vercel.app/library/?sort=mine) kannst du eigene Skills, Rollen, Vaults und Assets bearbeiten oder endgültig löschen. Im Plugin verbindest du dein Konto dafür einmal neu über „Verbinde Studwork lokal“. Vorhandene Anmeldungen behalten ihre bisherigen Berechtigungen.
+
+Mit `library_edit` kannst du Titel, Beschreibung und Dateien sowie unterstützte Vorschaubilder ändern. Ohne neue Dateiauswahl bleibt das Paket erhalten. Neue Dateien ersetzen das ganze Paket. Änderungen sind sofort öffentlich und werden erneut zur Prüfung vorgelegt. Das bisherige Prüfsiegel entfällt. Mit `library_delete` löschst du einen ausdrücklich ausgewählten Beitrag.
+
 ## Thumbnail Lab und Playtest Lab
 
-In Version 1.3.0 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studwork-harness.vercel.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
+In Version 1.4.0 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studwork-harness.vercel.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
 
 - „Lade dieses Bild im [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) als 16:9 hoch.“ Das Plugin schneidet lokale Bilder bis 15 MB und 24 Megapixel mittig zu. Alternativ ein Bild per öffentlichem Roblox-Link auswählen.
 - „Trage dieses Spiel im [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) ein.“ Ein öffentlicher Roblox-Link reicht. Die Place-Datei bleibt unverändert.

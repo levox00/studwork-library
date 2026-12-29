@@ -81,7 +81,40 @@ export async function publish(session,metadata,bytes){
   }
   const item=await api(session,'publish',{uploadId})
   requireThat(item.id)
-  return {id:item.id,url:site+'/library/?id='+encodeURIComponent(item.id)}
+  return {id:item.id,version:item.version,url:site+'/library/?id='+encodeURIComponent(item.id)}
+}
+// Resolve the exact user-owned version in the authenticated session before reading local files.
+export async function manageEntry(args,remove=false){
+  const {id,version,previewRevision=null,filePaths,previewPath,removePreview}=args
+  requireThat(typeof id==='string' && /^[a-f0-9]{32}$/.test(id) && Number.isSafeInteger(version) && version>0)
+  const session=await current()
+  requireThat(session.scope?.split(' ').includes('library:manage'),'Connect once with library_login to manage your own posts.')
+  const {items,limits}=await api(session,'feed',null,{id,mine:'1'})
+  const item=items.find(entry=>entry.id===id && entry.mine && entry.authorProfile!=='studwork')
+  requireThat(item && item.version===version && (item.preview?.revision??null)===previewRevision,'Post missing or changed. Check library_search first.')
+  if(remove){
+    requireThat(args.confirmed===true,'Only delete on an explicit request for this exact post.')
+    return api(session,'delete-entry',{id,version,previewRevision})
+  }
+  requireThat(!(removePreview && previewPath!==undefined) && (!removePreview || item.preview))
+  const metadata={kind:item.kind,updateId:id,version,previewRevision,
+    title:args.title??item.title,description:args.description??item.description}
+  let bytes=Buffer.alloc(0)
+  if(filePaths!==undefined){
+    const data=await selectedPackage(item.kind,filePaths,limits.upload)
+    metadata.files=data.files
+    bytes=data.bytes
+  }else metadata.keepPackage=true
+  if(previewPath!==undefined){
+    requireThat(['skill','vault'].includes(item.kind) && typeof previewPath==='string' && /\.(png|jpe?g|gif|webp)$/i.test(previewPath))
+    const image=await selectedFile(previewPath,3*1024*1024)
+    metadata.preview={type:'image',size:image.length}
+    bytes=Buffer.concat([bytes,image])
+  }else if(removePreview)metadata.preview=null
+  const active=await current()
+  requireThat(active.user.id===session.user.id,'Account changed.')
+  const result=await publish(active,metadata,bytes)
+  return {...result,state:'published',review:'pending'}
 }
 let last,windowRef
 export function cancelUpload(){windowRef?.stop();if(last?.state==='waiting')last.state='cancelled'}
