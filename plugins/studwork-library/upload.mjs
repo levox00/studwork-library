@@ -116,6 +116,36 @@ export async function manageEntry(args,remove=false){
   const result=await publish(active,metadata,bytes)
   return {...result,state:'published',review:'pending'}
 }
+export async function manageLab(action,{lab,id,gameUrl,imagePath,title,useCredit=false,confirmed}){
+  const session=await current()
+  requireThat(session.scope?.split(' ').includes('lab:manage'),'Connect once with library_login for Lab management.')
+  const status=await api(session,'lab-edit',{op:'lab-status'})
+  if(action==='library_lab_status')return status
+  const play=lab==='playtest'
+  requireThat(play || lab==='thumbnail')
+  const board=status[lab],item=board.own.find(row=>row.id===id)
+  requireThat(item,'Select an active Lab entry from library_lab_status.')
+  if(action==='library_lab_delete'){
+    requireThat(confirmed===true,'Only delete an explicitly selected Lab entry.')
+    return api(session,'lab-edit',{op:play?'play-remove':'remove',id})
+  }
+  requireThat(action==='library_lab_edit' && !item.paused,'Select an active slot.')
+  const until=play?item.until:board.until[item.kind]
+  const available=play?board.credits:board.credits[item.kind]
+  if(until>status.now){
+    requireThat(useCredit===true && available>0,'Cooldown: '+Math.ceil((until-status.now)/1000)+' s. Credits: '+available+'.')
+  }
+  const credit=useCredit===true && until>status.now
+  if(!play && imagePath===undefined && gameUrl===undefined){
+    requireThat(!item.linked && typeof title==='string' && title.trim(),'Supply an image, a public game URL or a local thumbnail title.')
+    return api(session,'lab-edit',{op:'rename',kind:item.kind,id,name:title,useCredit:credit})
+  }
+  if(play || gameUrl!==undefined)requireThat(typeof gameUrl==='string' && imagePath===undefined && title===undefined,'Supply only a public Roblox game URL.')
+  const result=await upload({kind:play?'playtest':'thumbnail',format:play?'play':item.kind,
+    title:title??item.name,imagePath,gameUrl,replace:id,useCredit:credit,owner:session.user.id})
+  return {...result,previousId:id}
+}
+
 let last,windowRef
 export function cancelUpload(){windowRef?.stop();if(last?.state==='waiting')last.state='cancelled'}
 export function progress(){return last?.state==='waiting' && last.expires<=Date.now()?{state:'expired'}:last||{state:'idle'}}
@@ -127,13 +157,14 @@ export async function upload(args){
     throw error
   }
 }
-async function prepare({kind,title,description,format,gameUrl,imagePath,filePaths}){
+async function prepare({kind,title,description,format,gameUrl,imagePath,filePaths,replace,useCredit,owner}){
   const lab=kind==='thumbnail'||kind==='playtest'
   if(!lab)requireThat(kinds.includes(kind) && typeof title==='string' && title.trim() && title.length<=80 &&
     typeof description==='string' && description.trim() && description.length<=360)
   cancelUpload()
   last={state:'preparing',kind}
   const session=await current()
+  if(replace!==undefined)requireThat(lab && owner===session.user.id,'Account changed.')
   const account=await api(session,'feed',null,{terms:'1'})
   requireThat(account.accepted===true,'Accept the account terms once at '+site+'/terms/ and retry.')
   requireThat(account.user.id===session.user.id,'Account changed.')
@@ -163,6 +194,7 @@ async function prepare({kind,title,description,format,gameUrl,imagePath,filePath
     }
     const payload=kind==='playtest'?{op:'play-publish',link}:
       {op:'upload',kind:format,...(link?{link}:{name:title,autoCrop:true,...await imagePayload(active,local)})}
+    if(replace!==undefined)Object.assign(payload,{replace,useCredit})
     const item=await api(active,'lab-edit',payload)
     requireThat(item.id)
     return last={state:'published',lab:kind,id:item.id,name:item.name,url:site+'/lab/'+(kind==='playtest'?'?mode=playtest':'')}

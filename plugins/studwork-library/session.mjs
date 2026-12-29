@@ -5,9 +5,11 @@ import { randomBytes,createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 
 export const site='https://studwork-harness.vercel.app'
-const client_id='studwork-library-manager'
+const client_id='studwork-lab-manager'
 const legacyScope='library lab:publish lab:analytics'
-const scope=legacyScope+' library:manage'
+const libraryScope=legacyScope+' library:manage'
+const scope=libraryScope+' lab:manage'
+const clients=new Map([[legacyScope,'studwork-library-labs'],[libraryScope,'studwork-library-manager'],[scope,client_id]])
 export const random=()=>randomBytes(32).toString('base64url')
 const missing='Connect with library_login first.'
 const dir=join(homedir(),'.studwork-library')
@@ -33,7 +35,7 @@ async function grant(input,expected=scope){
   const res=await fetch(site+'/api/library?action=desktop-token',{
     redirect:'error',method:'POST',signal:AbortSignal.timeout(20000),
     headers:{'x-studwork-client':'desktop','content-type':'application/x-www-form-urlencoded'},
-    body:new URLSearchParams({client_id:expected===legacyScope?'studwork-library-labs':client_id,...input})
+    body:new URLSearchParams({client_id:clients.get(expected),...input})
   })
   requireThat(res.ok,'Authorization expired. Use library_login.')
   const session=await res.json()
@@ -48,7 +50,7 @@ async function load(){return JSON.parse(await fs.readFile(file,'utf8').catch(()=
 export function current(){
   return locked(async()=>{
     const s=await load()
-    requireThat(s?.refresh_token && [legacyScope,scope].includes(s.scope),'Use library_login once to allow Lab publishing and analytics.')
+    requireThat(s?.refresh_token && clients.has(s.scope),'Use library_login once to allow Lab publishing and analytics.')
     return s.until>Date.now()?s:grant({grant_type:'refresh_token',refresh_token:s.refresh_token},s.scope)
   })
 }

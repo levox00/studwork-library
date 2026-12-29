@@ -32,14 +32,16 @@ Mit `library_edit` kannst du Titel, Beschreibung und Dateien sowie unterstützte
 
 ## Thumbnail Lab und Playtest Lab
 
-In Version 1.4.0 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studwork-harness.vercel.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
+In Version 1.5.0 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studwork-harness.vercel.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
 
 - „Lade dieses Bild im [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) als 16:9 hoch.“ Das Plugin schneidet lokale Bilder bis 15 MB und 24 Megapixel mittig zu. Alternativ ein Bild per öffentlichem Roblox-Link auswählen.
 - „Trage dieses Spiel im [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) ein.“ Ein öffentlicher Roblox-Link reicht. Die Place-Datei bleibt unverändert.
 - „Vergleiche meine Thumbnails und zeig mir die Klickrate und die Anzahl der Einblendungen als Tabelle.“ Die Gesamtquote zählt alle Klicks und Einblendungen zusammen.
 - „Fasse die Ergebnisse meiner Playtests zusammen.“ Der Lab-Timer erfasst Starts, Rückkehr nach mindestens fünf Minuten und Abbrüche. Er misst keine tatsächliche Spielzeit in Roblox. Alte Bewertungen zählen zum Durchschnitt, auch wenn ihre Verteilung unbekannt ist.
 
-Auf deinen Auftrag veröffentlicht der Agent neue Einträge direkt. Das Plugin darf eigene Statistiken lesen und keine Lab-Einträge bewerten, ersetzen oder löschen.
+Auf deinen Auftrag veröffentlicht der Agent neue Einträge direkt. Verbinde Studwork einmal neu lokal, damit das Plugin deine Lab-Einträge verwalten darf. Mit `library_lab_status` siehst du Einträge, freie Plätze, Guthaben und Fristen. Über `library_lab_edit` kannst du Spiele oder Bilder ersetzen und lokale Bilder umbenennen. Nur beim Umbenennen bleibt die Statistik erhalten. `library_lab_delete` entfernt Eintrag und Statistik. Bewertungen sind im Plugin gesperrt.
+
+Free erlaubt zwei reguläre Bilder je Format mit 30 Sekunden Wartezeit, Premium zehn ohne Wartezeit. Für Playtests hat Free einen Platz, Premium zehn. Die 24 Stunden Wartezeit je Spielplatz gelten in beiden Tarifen, auch nach dem Löschen. Das Plugin nutzt Guthaben nur auf ausdrücklichen Wunsch.
 
 ## Erster Chat
 

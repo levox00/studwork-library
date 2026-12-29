@@ -41,7 +41,9 @@ Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign
 
 ## Thumbnail Lab and Playtest Lab
 
-Version **1.4.0** uses [account terms](https://studwork-harness.vercel.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect once to allow managing your own posts. Changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
+Replacement resets statistics. A title-only edit on a local thumbnail preserves them. Free has two regular images per format with a 30-second cooldown per format. Premium has ten per format without a wait. Playtest slots (Free 1, Premium 10) have a 24-hour wait per slot on both plans. Deletion does not shorten it. The plugin spends a credit only on explicit request.
+
+Version **1.5.0** uses [account terms](https://studwork-harness.vercel.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect locally once to manage your own Lab posts. Library changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
 
 - [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1. The plugin center-crops selected files automatically (up to 24 megapixels).
 - [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game.
@@ -83,6 +85,9 @@ The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol
 | `library_download` | Save a confirmed version and return its path and SHA-256 digest |
 | `library_thumbnail_upload` | Publish a local image or Roblox artwork and submit it to Thumbnail Lab |
 | `library_playtest_upload` | Publish a public game listing for Playtest Lab |
+| `library_lab_status` | Check your posts, slots, credits and wait times |
+| `library_lab_edit` | Replace a game or image, or rename a local thumbnail |
+| `library_lab_delete` | Remove the selected entry and its statistics |
 | `library_analytics` | Return weighted totals and per-entry metrics for one or more of your uploads |
 | `library_edit` | Change the title, description, files or supported preview of your own library post. Omit files to keep them. A selection replaces the entire package. |
 | `library_delete` | Permanently delete a specific library post you own |
@@ -90,7 +95,7 @@ The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol
 
 ### Privacy and troubleshooting
 
-- OAuth uses PKCE and a loopback callback. Access covers the library, new Lab posts and your own Lab metrics. The plugin cannot vote, rate, replace or delete Lab entries. Your private Studwork chats, teams and projects are outside the plugin's scope.
+- OAuth uses PKCE and a loopback callback. Access covers the library, new Lab posts and your own Lab metrics. With Lab management enabled, you can replace or remove your own Lab entries. Voting and rating remain unavailable. Your private Studwork chats, teams and projects are outside the plugin's scope.
 - Tokens are stored in plaintext in `~/.studwork-library/session.json` in your user profile. Keep this file private. Never share it in chat, logs or a repository.
 - Sign-in and file picker links expire after five minutes. Keep the chat running and open the link on the same machine as the plugin. Request a new link if needed.
 - Ask the agent to sign out of Studwork to disconnect both clients. You can also revoke access in Studwork's device settings.
