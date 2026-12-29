@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="246" viewBox="0 0 1200 246" role="img" aria-label="Studwork Library for Codex and Claude Code">
+  <defs>
+    <linearGradient id="light" x2="0.35" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#c5b7ed"/></linearGradient>
+    <radialGradient id="wash" cx="82%" cy="92%" r="80%"><stop stop-color="#3a304f"/><stop offset="1" stop-color="#19191b"/></radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#ffffff" opacity=".09"/></pattern>
+  </defs>
+  <rect width="1200" height="246" rx="26" fill="url(#wash)"/>
+  <rect width="1200" height="246" rx="26" fill="url(#dots)"/>
+  <g transform="translate(30 45) scale(.64)"><path fill="url(#light)" fill-rule="evenodd" d="M32.8 180.4C39.7 165.2 62.4 148.8 84.9 140.8C65.6 133.6 67.7 108.5 87.6 103.8C105.6 99.6 115.3 89.2 120.3 71.9C126.7 50.1 152.8 50.2 159.2 71.7C164.1 89.1 174.2 99.6 191.7 103.9C212.5 109 211.6 136.1 191.4 140.7C172.1 145.1 159.3 157.9 153.2 178.4C148.9 193.3 129.5 194.3 123.6 178.3C120.5 169.6 114.2 165 101.4 165C81.8 165 57.4 174.8 39.6 186.2C35.2 189.1 30.5 185.5 32.8 180.4Z
+    M140.9 108.8C142.7 102.5 152 105.2 150.1 111.6L145.7 125.8C143.7 132.1 134.5 129.5 136.4 123.1Z
+    M159.6 106.3C161.5 100 170.4 102.8 168.5 109.2L164.1 123.4C162.1 129.7 153.1 127 155 120.6Z"/></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="192" y="126" font-size="63" letter-spacing="-2.5" font-weight="700" fill="#f8f6f1">Studwork Library</text>
+    <text x="195" y="171" font-size="25" fill="#d0c8e3">For Codex and Claude Code</text>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+    <g transform="translate(832,65) rotate(-13,50,62)">
+      <rect width="101" height="124" rx="16" stroke="#76678e" fill="#302b3d"/>
+      <path d="M47 24 Q50 48 73 51 Q50 54 47 77 Q44 54 21 51 Q44 48 47 24Z" fill="#c6b6f0"/>
+      <path d="M21 98H66" stroke="#8d7eaa" stroke-width="6"/>
+    </g>
+    <g transform="translate(1004,65) rotate(13,50,62)">
+      <rect width="101" height="124" rx="16" stroke="#76678e" fill="#302b3d"/>
+      <path d="M52 27L76 40V67L52 80L28 67V40ZM28 40L52 53L76 40M52 53V80" fill="none" stroke="#d6c6ff" stroke-width="4"/>
+      <path d="M26 98H74" stroke="#8d7eaa" stroke-width="6"/>
+    </g>
+    <g transform="translate(913,45)">
+      <rect width="112" height="145" rx="17" stroke="#e1d6fa" fill="url(#light)"/>
+      <path d="M31 35V91M47 35V91M64 37L80 89" stroke="#393147" stroke-width="9"/>
+      <path d="M30 116H82" stroke="#978ba9" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

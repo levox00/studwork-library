@@ -1,0 +1,20 @@
+{
+  "name": "studwork",
+  "interface": {
+    "displayName": "Studwork"
+  },
+  "plugins": [
+    {
+      "name": "studwork-library",
+      "source": {
+        "source": "local",
+        "path": "./plugins/studwork-library"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

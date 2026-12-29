@@ -1,0 +1,12 @@
+{
+  "name": "studwork",
+  "owner": {
+    "name": "Studwork"
+  },
+  "plugins": [
+    {
+      "name": "studwork-library",
+      "source": "./plugins/studwork-library"
+    }
+  ]
+}

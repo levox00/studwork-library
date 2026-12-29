@@ -1,0 +1,7 @@
+node_modules/
+.studwork-library/
+.env*
+*.zip
+*.log
+.DS_Store
+Thumbs.db

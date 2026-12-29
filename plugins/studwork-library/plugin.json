@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "studwork-library",
+  "version": "1.0.0",
+  "author": {
+    "name": "Studwork"
+  },
+  "description": "Search, download and publish skills, roles, vaults and assets in Studwork Library.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Studwork Library",
+        "shortDescription": "Search, download and publish skills, roles, vaults and assets in Studwork Library."
+      }
+    }
+  }
+}

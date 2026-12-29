@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studwork Library</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 system-ui;color:#f4f3ef;background:#181818;margin:0 auto;width:min(92%,560px)}
+main{margin:8vh 0;background:linear-gradient(145deg,#2c2735,#202020 40%);border:1px solid #fff2;padding:clamp(18px,4vw,36px);border-radius:20px;overflow-wrap:anywhere}
+b,a,output{color:#dacaFF}p,small,ul{color:#cfceca}h1{font-size:26px;margin:12px 0 0}button,label.pick{display:inline-block;background:#ffffff0c;padding:10px 15px;border:1px solid #fff2;border-radius:10px;cursor:pointer;font:inherit}
+button{color:#181818;background:#f5f2eb;font-weight:600;margin:18px 0}button:disabled{opacity:.5}
+input{accent-color:#cbbcf7}label.pick:focus-within{outline:2px solid #dacaFF}label.pick input{width:1px;opacity:0}output{display:block}ul{max-height:24vh;overflow:auto;font-size:13px}
+</style>
+<main><b>Studwork Library</b> · <small id="account"></small><h1></h1><p id="desc"></p>
+<p id="help"></p>
+<label class="pick"><span id="choose"></span><input type="file" multiple id="files"></label>
+<label class="pick" id="dir"><span id="folder"></span><input type="file" webkitdirectory id="tree"></label>
+<ul></ul>
+<label><input id="consent" type="checkbox"> <span id="confirm"></span></label><br>
+<button disabled></button><output aria-live="polite"></output></main>
+<script src="/upload.js"></script></html>

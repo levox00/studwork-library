@@ -1,0 +1,82 @@
+![Studwork Library for Codex and Claude Code](docs/banner.svg)
+
+<p align="center">
+  <a href="https://studwork-harness.vercel.app/">Studwork for Windows</a> ·
+  <a href="https://studwork-harness.vercel.app/library/">Community library</a> ·
+  <a href="https://studwork-harness.vercel.app/library/#plugins">Install plugin</a> ·
+  <a href="https://github.com/levox00/studwork-library/releases/latest">Latest release</a> ·
+  <a href="docs/README.de.md">Deutsch</a>
+</p>
+
+**Find, download and publish Roblox project resources from your coding agent.** Studwork Library connects Codex and Claude Code to the same community collection of skills, roles, vaults and assets.
+
+[Studwork](https://studwork-harness.vercel.app/) is a Windows workspace for building Roblox experiences with AI agents. [Take a tour](https://studwork-harness.vercel.app/demo/) or [get the desktop app](https://studwork-harness.vercel.app/#download). This plugin also works on its own with a Studwork account.
+
+## Quick start
+
+Install [Node.js 22 or later](https://nodejs.org/en/download), Git and a current version of your preferred client. Run **one** of the following command pairs in a terminal.
+
+### Codex
+
+```sh
+codex plugin marketplace add levox00/studwork-library
+codex plugin add studwork-library@studwork
+```
+
+### Claude Code
+
+```sh
+claude plugin marketplace add levox00/studwork-library
+claude plugin install studwork-library@studwork
+```
+
+Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign-in link on the same computer and approve access in your browser. Both clients share the session under your local user account.
+
+<details>
+<summary>Install from ZIP instead</summary>
+
+[Download the plugin ZIP](https://studwork-harness.vercel.app/api/library?action=plugin-zip). Extract it with hidden folders intact. From the directory containing `.agents` and `.claude-plugin`, replace `levox00/studwork-library` in the first command with `./`. Run the second command unchanged. Keep the extracted directory in place.
+
+</details>
+
+## Try it in chat
+
+| Goal | Example prompt |
+| --- | --- |
+| Discover | “Search Studwork for skills that help me plan a Roblox game update.” |
+| Compare | “Show me the authors, versions and warnings for those results.” |
+| Download | “Download that version as a ZIP and tell me where you saved it.” |
+| Publish | “Help me share my NPC design notes as a new vault.” |
+| Manage | “List my published assets on Studwork.” |
+
+Downloads go into a new folder under `~/Downloads/Studwork`. Review the contents before installing or running anything. The plugin never executes downloaded packages.
+
+**Uploads are public.** Your agent prepares a title, description and category. You select the files and confirm publication in a local browser window. Each upload creates a new entry. Existing account limits apply.
+
+| Category | What to select |
+| --- | --- |
+| Skill | A folder containing `SKILL.md` |
+| Role | A folder containing `ROLE.md` |
+| Vault | One ZIP, 7z or RAR archive with Markdown notes |
+| Asset | Supported project files such as PNG, GLB or RBXM |
+
+## How it works
+
+The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol.io/) server and a [skill](plugins/studwork-library/skills/studwork-library/SKILL.md). The server uses Node.js built-ins. There is no separate npm install.
+
+| Tools | Purpose |
+| --- | --- |
+| `library_login`, `library_status`, `library_logout` | Connect, check or revoke the shared session |
+| `library_search` | Search by phrase, category, item ID or ownership |
+| `library_download` | Save a confirmed version and return its path and SHA-256 digest |
+| `library_upload`, `library_upload_status` | Prepare a public upload and get its final link |
+
+### Privacy and troubleshooting
+
+- OAuth uses PKCE and a loopback callback. Access is limited to the library. Your private Studwork chats, teams and projects are outside the plugin's scope.
+- Tokens are stored in plaintext in `~/.studwork-library/session.json` in your user profile. Keep this file private. Never share it in chat, logs or a repository.
+- Sign-in and upload links expire after five minutes. Keep the chat running and open the link on the same machine as the plugin. Request a new link if needed.
+- Ask the agent to sign out of Studwork to disconnect both clients. You can also revoke access in Studwork's device settings.
+- If tools are missing, check that Node.js is on your PATH, then start a new chat. See the [Codex plugin guide](https://developers.openai.com/plugins/build/plugins) and [Claude Code plugin guide](https://code.claude.com/docs/en/discover-plugins).
+
+[Report a bug](https://github.com/levox00/studwork-library/issues) with your client, operating system and plugin version. Remove account data, private files and sign-in links first.
