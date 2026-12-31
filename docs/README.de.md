@@ -4,6 +4,24 @@
 
 Mit StudAgent entwickelst du Roblox-Spiele gemeinsam mit KI-Agenten. Das Plugin verbindet Codex und Claude Code mit der öffentlichen Bibliothek. Du kannst es auch ohne die Windows-App nutzen.
 
+## Updates
+
+Ab 1.5.3 genügt **„Update StudAgent“** in Codex oder Claude Code. Mit **„Gibt es ein Update für das StudAgent-Plugin?“** prüfst du nur die Version. In Claude Code funktioniert auch `/studagent-library:update`. Die KI aktualisiert das Plugin im aktuellen Client und prüft die installierte Version. Starte den Client anschließend neu.
+
+Bei einer GitHub-Installation von 1.5.2 brauchst du einmalig die beiden Befehle für deinen Client.
+
+```sh
+codex plugin marketplace upgrade studagent
+codex plugin add studagent-library@studagent
+```
+
+```sh
+claude plugin marketplace update studagent
+claude plugin update studagent-library@studagent
+```
+
+Bei einer ZIP-Installation lade das aktuelle Archiv herunter und entpacke es in einen neuen Ordner. Ein lokaler Ordner wird beim Aktualisieren des Git-Marketplace nicht ersetzt.
+
 ## Installation
 
 Beim Wechsel von Studwork Library zuerst das alte Plugin deaktivieren, dann den neuen Marketplace installieren und einen neuen Chat starten. Verbinde **studagent-account** in Codex und nutze **library_login** für lokale Übertragungen. Melde dich ausschließlich auf [studagents.app](https://studagents.app/) an.
@@ -34,7 +52,7 @@ Mit `library_edit` kannst du Titel, Beschreibung und Dateien sowie unterstützte
 
 ## Thumbnail Lab und Playtest Lab
 
-In Version 1.5.2 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studagents.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
+In Version 1.5.3 akzeptierst du beim Anmelden einmalig die [Nutzungsbedingungen](https://studagents.app/terms/). Die Codex-Kontoverbindung ist schreibgeschützt. Für Dateiübertragungen und Lab-Veröffentlichungen verbindest du das Plugin lokal.
 
 - „Lade dieses Bild im [Thumbnail Lab](https://studagents.app/lab/) als 16:9 hoch.“ Das Plugin schneidet lokale Bilder bis 15 MB und 24 Megapixel mittig zu. Alternativ ein Bild per öffentlichem Roblox-Link auswählen.
 - „Trage dieses Spiel im [Playtest Lab](https://studagents.app/lab/?mode=playtest) ein.“ Ein öffentlicher Roblox-Link reicht. Die Place-Datei bleibt unverändert.

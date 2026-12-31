@@ -12,6 +12,24 @@
 
 [StudAgent](https://studagents.app/) is a Windows workspace for building Roblox experiences with AI agents. [Take a tour](https://studagents.app/demo/) or [get the desktop app](https://studagents.app/#download). This plugin also works on its own with a StudAgent account.
 
+## Updates
+
+From 1.5.3, ask **“Update StudAgent”** in Codex or Claude Code. To check without installing, ask **“Is there a StudAgent plugin update?”** Claude Code also supports `/studagent-library:update`. The assistant checks the official GitHub release, updates this plugin in the current client and verifies the installed version. Restart the client to load the new version.
+
+For GitHub installations of 1.5.2, run the matching pair once to get the update command.
+
+```sh
+codex plugin marketplace upgrade studagent
+codex plugin add studagent-library@studagent
+```
+
+```sh
+claude plugin marketplace update studagent
+claude plugin update studagent-library@studagent
+```
+
+For ZIP installations, download the latest ZIP and extract it to a new folder. Git marketplace refreshes do not update a local folder.
+
 ## Quick start
 
 Upgrading from Studwork Library? Disable the old plugin first, install the renamed marketplace below and start a new chat. Reconnect **studagent-account** in Codex and use **library_login** for local transfers. Sign in only at [studagents.app](https://studagents.app/).
@@ -45,7 +63,7 @@ Start a new chat and ask **“Connect me to StudAgent Library.”** Open the sig
 
 Replacement resets statistics. A title-only edit on a local thumbnail preserves them. Free has two regular images per format with a 30-second cooldown per format. Premium has ten per format without a wait. Playtest slots (Free 1, Premium 10) have a 24-hour wait per slot on both plans. Deletion does not shorten it. The plugin spends a credit only on explicit request.
 
-Version **1.5.2** uses [account terms](https://studagents.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect locally once to manage your own Lab posts. Library changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
+Version **1.5.3** uses [account terms](https://studagents.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect locally once to manage your own Lab posts. Library changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
 
 - [Thumbnail Lab](https://studagents.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1. The plugin center-crops selected files automatically (up to 24 megapixels).
 - [Playtest Lab](https://studagents.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game.

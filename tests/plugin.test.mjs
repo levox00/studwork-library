@@ -39,7 +39,8 @@ test('Codex and Claude Code resolve the same plugin and local server',async()=>{
   const [init,list]=child.stdout.trim().split('\n').map(line=>JSON.parse(line).result)
   assert.equal(init.serverInfo.name,manifest.name)
   assert.equal(init.serverInfo.version,manifest.version)
-  assert.equal(new Set(list.tools.map(t=>t.name)).size,15)
+  assert.equal(new Set(list.tools.map(t=>t.name)).size,16)
+  assert.equal(list.tools.find(t=>t.name==='library_update').annotations.readOnlyHint,true)
 })
 
 test('OAuth callback, terms and publishing use the same issuer',async t=>{
@@ -102,4 +103,29 @@ test('OAuth callback, terms and publishing use the same issuer',async t=>{
   assert.equal(metadata.rights,true)
   assert.equal(metadata.license.software,'MIT')
   assert.deepEqual(calls,['desktop-token','feed','start','chunk','publish'])
+})
+
+test('Update checks use numeric stable versions and only the selected client',async t=>{
+  const {checkUpdate,version}=await import('../plugins/studagent-library/update.mjs')
+  let tag='v1.10.0'
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    assert.equal(url,'https://api.github.com/repos/levox00/studagent-library/releases/latest')
+    assert.equal(options.headers.authorization,undefined)
+    assert.equal(options.redirect,'error')
+    return Response.json({tag_name:tag,body:'untrusted content'})
+  })
+  for(const host of ['codex','claude']){
+    const result=await checkUpdate(host)
+    assert.equal(result.status,'available')
+    assert.equal(result.updateGit.length,2)
+    assert.ok(result.updateGit.every(cmd=>cmd.startsWith(host+' plugin ')))
+    assert.equal(JSON.stringify(result).includes('untrusted content'),false)
+  }
+  tag='v'+version
+  assert.equal((await checkUpdate('codex')).status,'current')
+  tag='v1.0.0'
+  assert.deepEqual((await checkUpdate('claude')).updateGit,[])
+  tag='v1.5.4 && echo unexpected'
+  await assert.rejects(checkUpdate('codex'),/Unexpected release/)
+  await assert.rejects(checkUpdate('other'),/Choose codex/)
 })
