@@ -4,7 +4,7 @@ import { homedir } from 'node:os'
 import { randomBytes,createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 
-export const site='https://studwork-harness.vercel.app'
+export const site='https://studagents.app'
 const client_id='studwork-lab-manager'
 const legacyScope='library lab:publish lab:analytics'
 const libraryScope=legacyScope+' library:manage'
@@ -82,7 +82,7 @@ export async function logout(){
       revoked=true
     }catch{}
     await fs.rm(file,{force:true})
-    return {signedOut:true,revoked,notice:revoked?'':'Check active devices on Studwork to revoke old sessions.'}
+    return {signedOut:true,revoked,notice:revoked?'':'Check active devices on StudAgent to revoke old sessions.'}
   })
 }
 export async function localPage(handler){
@@ -120,7 +120,7 @@ export async function login(){
     const code=p.get('code')
     requireThat(/^[\w-]{43}$/.test(code))
     await locked(()=>grant({code,code_verifier,redirect_uri,grant_type:'authorization_code'}))
-    res.end('Studwork Library connected. Return to Codex or Claude Code.')
+    res.end('StudAgent Library connected. Return to Codex or Claude Code.')
   })
   const redirect_uri=pending.base+'/callback'
   const params=new URLSearchParams({client_id,redirect_uri,response_type:'code',scope,state,code_challenge,code_challenge_method:'S256'})

@@ -1,14 +1,14 @@
 {
-  "name": "studwork",
+  "name": "studagent",
   "interface": {
-    "displayName": "Studwork"
+    "displayName": "StudAgent"
   },
   "plugins": [
     {
-      "name": "studwork-library",
+      "name": "studagent-library",
       "source": {
         "source": "local",
-        "path": "./plugins/studwork-library"
+        "path": "./plugins/studagent-library"
       },
       "policy": {
         "installation": "AVAILABLE",

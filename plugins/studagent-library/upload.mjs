@@ -166,7 +166,7 @@ async function prepare({kind,title,description,format,gameUrl,imagePath,filePath
   const session=await current()
   if(replace!==undefined)requireThat(lab && owner===session.user.id,'Account changed.')
   const account=await api(session,'feed',null,{terms:'1'})
-  requireThat(account.accepted===true,'Accept the account terms once at '+site+'/terms/ and retry.')
+  requireThat(account.accepted===true,'Accept the account terms once at '+site+'/terms/accept/ and retry.')
   requireThat(account.user.id===session.user.id,'Account changed.')
   requireThat(!lab || filePaths===undefined)
   let link,local
@@ -183,6 +183,8 @@ async function prepare({kind,title,description,format,gameUrl,imagePath,filePath
     }else requireThat(typeof title==='string' && title.trim() && title.length<=60,'Supply a thumbnail title.')
     description=kind==='playtest'?'Playtest Lab':'Thumbnail Lab · '+(format==='wide'?'16:9':'1:1')
   }
+  // New terms require the creator to select files and confirm rights in person.
+  if(!lab && account.termsVersion===2)filePaths=undefined
   if(filePaths!==undefined || link || local){
     last={state:'uploading',kind}
     const data=lab?null:await selectedPackage(kind,filePaths,account.limits.upload)
@@ -237,10 +239,11 @@ async function prepare({kind,title,description,format,gameUrl,imagePath,filePath
       }
       const n=packet.readUInt32BE()
       requireThat(n<=180000 && n+4<size)
-      const files=JSON.parse(packet.subarray(4,n+4))
+      const {files,license,rights}=JSON.parse(packet.subarray(4,n+4))
+      requireThat(rights===true && license?.software && license?.media,'Confirm your rights and license.')
       const bytes=packet.subarray(n+4)
       requireThat(Array.isArray(files)&&files.length<=128 && files.reduce((s,f)=>s+f.size,0)===bytes.length)
-      const result=await publish(active,{kind,title,description,files},bytes)
+      const result=await publish(active,{kind,title,description,files,license,rights},bytes)
       last={state:'published',...result}
       res.end(JSON.stringify(last))
       stop()

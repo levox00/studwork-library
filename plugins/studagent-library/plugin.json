@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "studagent-library",
+  "version": "1.5.2",
+  "author": {
+    "name": "StudAgent"
+  },
+  "description": "Share StudAgent resources, publish thumbnails and playtests, and compare your Lab analytics.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "StudAgent Library",
+        "shortDescription": "Share StudAgent resources, publish thumbnails and playtests, and compare your Lab analytics."
+      }
+    }
+  }
+}

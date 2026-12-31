@@ -1,16 +1,16 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "studwork-library": {
+    "studagent-library": {
       "type": "stdio",
       "command": "node",
       "args": [
         "${PLUGIN_ROOT}/server.mjs"
       ]
     },
-    "studwork-account": {
+    "studagent-account": {
       "type": "streamable-http",
-      "url": "https://studwork-harness.vercel.app/api/mcp"
+      "url": "https://studagents.app/api/mcp"
     }
   }
 }

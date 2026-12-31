@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "studwork-library": {
+    "studagent-library": {
       "type": "stdio",
       "command": "node",
       "args": [

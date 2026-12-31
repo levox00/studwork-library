@@ -1,41 +1,43 @@
-![Studwork Library for Codex and Claude Code](docs/banner.svg)
+![StudAgent Library for Codex and Claude Code](docs/banner.svg)
 
 <p align="center">
-  <a href="https://studwork-harness.vercel.app/">Studwork for Windows</a> ·
-  <a href="https://studwork-harness.vercel.app/library/">Community library</a> ·
-  <a href="https://studwork-harness.vercel.app/library/#plugins">Install plugin</a> ·
-  <a href="https://github.com/levox00/studwork-library/releases/latest">Latest release</a> ·
+  <a href="https://studagents.app/">StudAgent for Windows</a> ·
+  <a href="https://studagents.app/library/">Community library</a> ·
+  <a href="https://studagents.app/library/#plugins">Install plugin</a> ·
+  <a href="https://github.com/levox00/studagent-library/releases/latest">Latest release</a> ·
   <a href="docs/README.de.md">Deutsch</a>
 </p>
 
-**Find, download and publish Roblox project resources from your coding agent.** Studwork Library connects Codex and Claude Code to the same community collection of skills, roles, vaults and assets.
+**Find, download and publish Roblox project resources from your coding agent.** StudAgent Library connects Codex and Claude Code to the same community collection of skills, roles, vaults and assets.
 
-[Studwork](https://studwork-harness.vercel.app/) is a Windows workspace for building Roblox experiences with AI agents. [Take a tour](https://studwork-harness.vercel.app/demo/) or [get the desktop app](https://studwork-harness.vercel.app/#download). This plugin also works on its own with a Studwork account.
+[StudAgent](https://studagents.app/) is a Windows workspace for building Roblox experiences with AI agents. [Take a tour](https://studagents.app/demo/) or [get the desktop app](https://studagents.app/#download). This plugin also works on its own with a StudAgent account.
 
 ## Quick start
+
+Upgrading from Studwork Library? Disable the old plugin first, install the renamed marketplace below and start a new chat. Reconnect **studagent-account** in Codex and use **library_login** for local transfers. Sign in only at [studagents.app](https://studagents.app/).
 
 Install [Node.js 22 or later](https://nodejs.org/en/download), Git and a current version of your preferred client. Run **one** of the following command pairs in a terminal.
 
 ### Codex
 
 ```sh
-codex plugin marketplace add levox00/studwork-library
-codex plugin add studwork-library@studwork
+codex plugin marketplace add levox00/studagent-library
+codex plugin add studagent-library@studagent
 ```
 
 ### Claude Code
 
 ```sh
-claude plugin marketplace add levox00/studwork-library
-claude plugin install studwork-library@studwork
+claude plugin marketplace add levox00/studagent-library
+claude plugin install studagent-library@studagent
 ```
 
-Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign-in link on the same computer and approve access in your browser. Both clients share the session under your local user account.
+Start a new chat and ask **“Connect me to StudAgent Library.”** Open the sign-in link on the same computer and approve access in your browser. Both clients share the session under your local user account.
 
 <details>
 <summary>Install from ZIP instead</summary>
 
-[Download the plugin ZIP](https://studwork-harness.vercel.app/api/library?action=plugin-zip). Extract it with hidden folders intact. From the directory containing `.agents` and `.claude-plugin`, replace `levox00/studwork-library` in the first command with `./`. Run the second command unchanged. Keep the extracted directory in place.
+[Download the plugin ZIP](https://github.com/levox00/studagent-library/releases/latest/download/studagent-library.zip). Extract it with hidden folders intact. From the directory containing `.agents` and `.claude-plugin`, replace `levox00/studagent-library` in the first command with `./`. Run the second command unchanged. Keep the extracted directory in place.
 
 </details>
 
@@ -43,10 +45,10 @@ Start a new chat and ask **“Connect me to Studwork Library.”** Open the sign
 
 Replacement resets statistics. A title-only edit on a local thumbnail preserves them. Free has two regular images per format with a 30-second cooldown per format. Premium has ten per format without a wait. Playtest slots (Free 1, Premium 10) have a 24-hour wait per slot on both plans. Deletion does not shorten it. The plugin spends a credit only on explicit request.
 
-Version **1.5.0** uses [account terms](https://studwork-harness.vercel.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect locally once to manage your own Lab posts. Library changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
+Version **1.5.2** uses [account terms](https://studagents.app/terms/) for public uploads. Accept them once when signing in. The Codex account connection is read-only. Connect locally for file transfers and Lab publishing. Reconnect locally once to manage your own Lab posts. Library changes go public immediately and return to the moderation queue. The verification badge is cleared until a moderator approves the change.
 
-- [Thumbnail Lab](https://studwork-harness.vercel.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1. The plugin center-crops selected files automatically (up to 24 megapixels).
-- [Playtest Lab](https://studwork-harness.vercel.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game.
+- [Thumbnail Lab](https://studagents.app/lab/) accepts a selected local PNG, JPEG, WebP or AVIF up to 15 MB, or artwork from a public Roblox game link. Choose 16:9 or 1:1. The plugin center-crops selected files automatically (up to 24 megapixels).
+- [Playtest Lab](https://studagents.app/lab/?mode=playtest) lists a public Roblox game URL. It does not publish a place file or modify your game.
 - Ask for **your own** individual results, a selection of IDs or all entries. The plugin returns structured data for a comparison table and a short summary. Combined CTR uses total clicks divided by total impressions. Lab starts and returns measure the test timer, not verified Roblox playtime. Historical scores still count toward the average even when a distribution is unavailable.
 
 ## Try it in chat
@@ -57,15 +59,15 @@ Version **1.5.0** uses [account terms](https://studwork-harness.vercel.app/terms
 | Playtest | “List this public Roblox game in Playtest Lab.” |
 | Compare thumbnails | “Compare my three latest thumbnails by CTR, sample size and recent performance.” |
 | Review tests | “Summarize my playtest starts, five-minute returns, completion and ratings.” |
-| Discover | “Search Studwork for skills that help me plan a Roblox game update.” |
+| Discover | “Search StudAgent for skills that help me plan a Roblox game update.” |
 | Compare | “Show me the authors, versions and warnings for those results.” |
 | Download | “Download that version as a ZIP and tell me where you saved it.” |
 | Publish | “Help me share my NPC design notes as a new vault.” |
-| Manage | “List my published assets on Studwork.” |
+| Manage | “List my published assets on StudAgent.” |
 
-Downloads go into a new folder under `~/Downloads/Studwork`. Review the contents before installing or running anything. The plugin never executes downloaded packages.
+Downloads go into a new folder under `~/Downloads/StudAgent`. Review the contents before installing or running anything. The plugin never executes downloaded packages.
 
-**Uploads are public.** Your agent prepares a title, description and category. An explicit upload request publishes the selected files directly. If a file is missing, use the local picker. Never include private data or credentials. Use edit for updates to existing entries. Existing account limits apply.
+**Uploads are public.** Your agent prepares a title, description and category. When prompted, choose your files and confirm rights and licenses in the local picker. Never include private data or credentials. Use edit for updates to existing entries. Existing account limits apply.
 
 | Category | What to select |
 | --- | --- |
@@ -76,7 +78,7 @@ Downloads go into a new folder under `~/Downloads/Studwork`. Review the contents
 
 ## How it works
 
-The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol.io/) server and a [skill](plugins/studwork-library/skills/studwork-library/SKILL.md). The server uses Node.js built-ins. There is no separate npm install.
+The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol.io/) server and a [skill](plugins/studagent-library/skills/studagent-library/SKILL.md). The server uses Node.js built-ins. There is no separate npm install.
 
 | Tools | Purpose |
 | --- | --- |
@@ -95,10 +97,10 @@ The plugin bundles a local [Model Context Protocol](https://modelcontextprotocol
 
 ### Privacy and troubleshooting
 
-- OAuth uses PKCE and a loopback callback. Access covers the library, new Lab posts and your own Lab metrics. With Lab management enabled, you can replace or remove your own Lab entries. Voting and rating remain unavailable. Your private Studwork chats, teams and projects are outside the plugin's scope.
+- OAuth uses PKCE and a loopback callback. Access covers the library, new Lab posts and your own Lab metrics. With Lab management enabled, you can replace or remove your own Lab entries. Voting and rating remain unavailable. Your private StudAgent chats, teams and projects are outside the plugin's scope.
 - Tokens are stored in plaintext in `~/.studwork-library/session.json` in your user profile. Keep this file private. Never share it in chat, logs or a repository.
 - Sign-in and file picker links expire after five minutes. Keep the chat running and open the link on the same machine as the plugin. Request a new link if needed.
-- Ask the agent to sign out of Studwork to disconnect both clients. You can also revoke access in Studwork's device settings.
+- Ask the agent to sign out of StudAgent to disconnect both clients. You can also revoke access in StudAgent's device settings.
 - If tools are missing, check that Node.js is on your PATH, then start a new chat. See the [Codex plugin guide](https://developers.openai.com/plugins/build/plugins) and [Claude Code plugin guide](https://code.claude.com/docs/en/discover-plugins).
 
-[Report a bug](https://github.com/levox00/studwork-library/issues) with your client, operating system and plugin version. Remove account data, private files and sign-in links first.
+[Report a bug](https://github.com/levox00/studagent-library/issues) with your client, operating system and plugin version. Remove account data, private files and sign-in links first.

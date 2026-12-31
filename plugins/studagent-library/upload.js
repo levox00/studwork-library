@@ -71,12 +71,39 @@ async function start(){
     out.textContent=valid?'':t('Check file count and size.','Anzahl und Größe prüfen.','Comprueba el tamaño y la cantidad.')
     update()
   }
+  const confirm=document.createElement('label')
+  const rights=document.createElement('input')
+  rights.type='checkbox'
+  confirm.append(rights,t(' I may publish these files and grant these rights. I have all required permissions.',' Ich darf die Dateien veröffentlichen und die Rechte einräumen. Alle nötigen Zustimmungen liegen vor.',' Puedo publicar y conceder estos derechos. Tengo los permisos necesarios.'))
+  const choices={}
+  if(meta.kind!=='thumbnail'){
+    for(const [key,labels] of [['software',['MIT','Apache-2.0']],['media',['CC-BY-4.0','CC0-1.0']]]){
+      const group=document.createElement('fieldset')
+      group.textContent=key
+      for(const value of [...labels,'unspecified']){
+        const label=document.createElement('label'),radio=document.createElement('input')
+        radio.type='radio'; radio.name=key
+        radio.onchange=()=>choices[key]=value
+        label.append(radio,value==='unspecified'?t('No additional grant','Keine zusätzliche Lizenz','Sin licencia adicional'):value)
+        group.append(label)
+      }
+      button.before(group)
+    }
+    const note=document.createElement('p')
+    note.textContent=t('Include credits and full licenses. For custom terms use the website.','Namensnennung und Lizenztexte beilegen. Eigene Bedingungen über die Website angeben.','Incluye créditos y licencias. Para otras condiciones usa la web.')
+    button.before(note)
+  }
+  button.before(confirm)
   button.onclick=async()=>{
+    if(!rights.checked||(!labBody&&(!choices.software||!choices.media))){
+      out.textContent=t('Check rights and licensing.','Rechte und Lizenz prüfen.','Comprueba permisos y licencias.')
+      return
+    }
     if(!valid)return
     for(const node of document.querySelectorAll('button,input'))node.disabled=true
     out.textContent='…'
     const files=entries.map(f=>({path:f.webkitRelativePath?.split('/').slice(1).join('/')||f.name,size:f.size}))
-    const header=new TextEncoder().encode(JSON.stringify(files))
+    const header=new TextEncoder().encode(JSON.stringify({files,license:choices,rights:rights.checked}))
     const len=new DataView(new ArrayBuffer(4))
     len.setUint32(0,header.length)
     const body=labBody||new Blob([len,header,...entries],{type:'application/octet-stream'})

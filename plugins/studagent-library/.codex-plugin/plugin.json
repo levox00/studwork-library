@@ -1,0 +1,14 @@
+{
+  "name": "studagent-library",
+  "version": "1.5.2",
+  "author": {
+    "name": "StudAgent"
+  },
+  "description": "Share StudAgent resources, publish thumbnails and playtests, and compare your Lab analytics.",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "StudAgent Library",
+    "shortDescription": "Share StudAgent resources, publish thumbnails and playtests, and compare your Lab analytics."
+  }
+}

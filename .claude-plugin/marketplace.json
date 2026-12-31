@@ -1,12 +1,15 @@
 {
-  "name": "studwork",
+  "name": "studagent",
   "owner": {
-    "name": "Studwork"
+    "name": "StudAgent"
   },
   "plugins": [
     {
-      "name": "studwork-library",
-      "source": "./plugins/studwork-library"
+      "name": "studagent-library",
+      "source": "./plugins/studagent-library"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "StudAgent Library for Roblox project resources, thumbnails and playtests."
+  }
 }
